@@ -1,10 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Space Grotesk", sans-serif;
+}
 
 body {
   margin: 0;
   padding: 0;
-  background-color: #050505;
-  font-family: 'Helvetica Neue', Arial, sans-serif;
+  background-color: #030303;
+  font-family: var(--font-sans);
   color: #fff;
   height: 100vh;
   width: 100vw;
@@ -14,9 +21,10 @@ body {
 /* Custom scrollbar to match the design */
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;
+  height: 6px;
 }
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: #080808;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
   background: #222;
@@ -24,3 +32,4 @@ body {
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #333;
 }
+

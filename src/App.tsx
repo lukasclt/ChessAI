@@ -231,14 +231,27 @@ export default function App() {
 
   if (phase === "INIT") {
     return (
-      <div className="h-screen bg-[#050505] text-white flex flex-col items-center justify-center p-8 font-sans">
-        <div className="max-w-2xl w-full border border-[#222] bg-[#0a0a0a] p-8">
-          <h1 className="text-[48px] tracking-[-2px] leading-none font-black uppercase mb-8">Neural Boot</h1>
-          <div className="space-y-2 mb-12 text-xs uppercase tracking-widest opacity-60">
+      <div className="min-h-screen bg-[#030303] text-white flex flex-col items-center justify-center p-4 sm:p-8 font-sans">
+        <div className="max-w-2xl w-full border border-white/10 bg-[#070709] p-6 sm:p-10 relative overflow-hidden shadow-[0_0_80px_rgba(0,0,0,0.8)]">
+          {/* Cyberpunk corner bracket styling */}
+          <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-[#eab308]"></div>
+          <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-[#eab308]"></div>
+          <div className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-[#eab308]"></div>
+          <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-[#eab308]"></div>
+          
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-2.5 h-2.5 bg-[#eab308] animate-ping rounded-full"></div>
+            <h1 className="text-3xl sm:text-5xl tracking-[-2px] leading-none font-display font-black uppercase text-white">Neural Boot</h1>
+          </div>
+          
+          <div className="space-y-2 mb-10 text-[9px] sm:text-[11px] font-mono uppercase tracking-widest opacity-60 bg-black/40 p-4 border border-white/5">
             {bootLog.map((log, i) => (
-              <div key={i} className="">{">"} {log}</div>
+              <div key={i} className="flex gap-2">
+                <span className="text-[#eab308] font-bold">&gt;&gt;</span> 
+                <span>{log}</span>
+              </div>
             ))}
-            <div className="animate-pulse">_</div>
+            <div className="animate-pulse text-[#eab308]">_ TYPE: STANDBY</div>
           </div>
           <GpuStats />
         </div>
@@ -247,54 +260,66 @@ export default function App() {
   }
 
   return (
-    <div className="flex flex-col h-screen bg-[#050505] text-white font-sans overflow-hidden">
+    <div className="flex flex-col min-h-screen lg:h-screen bg-[#030303] text-white font-sans overflow-x-hidden overflow-y-auto lg:overflow-hidden select-none">
       {/* Header */}
-      <header className="h-16 flex items-center px-6 border-b border-[#111] justify-between shrink-0">
-        <div className="flex items-baseline gap-4">
-          <h1 className="text-[24px] md:text-[48px] tracking-[-2px] leading-none font-black uppercase text-white">Neural Chess</h1>
-          <span className="text-[10px] tracking-[4px] opacity-40 uppercase hidden sm:block">HuggingFace Arena</span>
+      <header className="h-16 flex items-center px-4 sm:px-6 border-b border-white/10 justify-between shrink-0 bg-[#070709] relative shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
+        {/* Glow Top Accent */}
+        <div className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-amber-500/20 via-[#eab308] to-blue-500/25"></div>
+        
+        <div className="flex items-baseline gap-2 sm:gap-4">
+          <h1 className="text-2xl sm:text-4xl tracking-[-2px] leading-none font-display font-black uppercase text-white">Neural Chess</h1>
+          <span className="text-[8px] sm:text-[10px] tracking-[4px] opacity-40 uppercase font-mono hidden xs:block">HuggingFace Arena</span>
         </div>
-        <div className="flex items-center gap-4 md:gap-8">
+        <div className="flex items-center gap-2 sm:gap-6">
           <GpuStats />
         </div>
       </header>
 
-      {/* Main content */}
-      <main className="flex-grow flex flex-col lg:flex-row p-6 gap-6 overflow-hidden relative">
+      {/* Main content with adaptive column stack */}
+      <main className="flex-grow flex flex-col lg:flex-row p-4 sm:p-6 gap-6 overflow-y-auto lg:overflow-hidden relative min-h-0 justify-center items-stretch max-w-[1920px] mx-auto w-full">
         
         {phase === "CONFIG" && (
-          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-            <div className="bg-[#0a0a0a] border border-[#333] p-6 max-w-xl w-full flex flex-col gap-6 shadow-2xl">
+          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+            <div className="bg-[#070709] border border-white/10 p-6 sm:p-8 max-w-xl w-full flex flex-col gap-6 shadow-2xl relative">
+              <div className="absolute top-0 left-0 w-3 h-3 border-t border-l border-[#eab308]"></div>
+              <div className="absolute top-0 right-0 w-3 h-3 border-t border-r border-[#eab308]"></div>
+              <div className="absolute bottom-0 left-0 w-3 h-3 border-b border-l border-[#eab308]"></div>
+              <div className="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-[#eab308]"></div>
+
               <div className="text-center">
-                <h2 className="text-3xl font-black uppercase tracking-tighter text-white">Simulation Config</h2>
-                <p className="text-[10px] uppercase tracking-widest text-[#555] mt-1 font-mono">Assigned HuggingFace neural clients</p>
+                <h2 className="text-3xl font-display font-black uppercase tracking-tighter text-white">Simulation Config</h2>
+                <p className="text-[9px] uppercase tracking-widest text-amber-500 font-mono mt-1">Assigned HuggingFace neural clients</p>
               </div>
 
               {/* Assignments comparison */}
-              <div className="grid grid-cols-2 gap-4 text-[10px] font-mono uppercase bg-[#111] p-4 border border-[#222]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[9px] sm:text-[10px] font-mono uppercase bg-[#0b0b0d] p-4 border border-white/5 shadow-inner">
                 <div>
-                  <h3 className="text-[#eab308] border-b border-[#222] pb-1 mb-2 font-black">♔ Yellow Team Models</h3>
-                  <div className="space-y-1 opacity-85">
-                    <div className="truncate"><span className="text-white/60">King:</span> {pieceModels.get('e1')?.split('/').pop()}</div>
-                    <div className="truncate"><span className="text-white/60">Queen:</span> {pieceModels.get('d1')?.split('/').pop()}</div>
-                    <div className="truncate"><span className="text-white/60">Rook:</span> {pieceModels.get('a1')?.split('/').pop()}</div>
-                    <div className="truncate"><span className="text-white/60">Bishop:</span> {pieceModels.get('c1')?.split('/').pop()}</div>
-                    <div className="truncate"><span className="text-white/60">Knight:</span> {pieceModels.get('b1')?.split('/').pop()}</div>
+                  <h3 className="text-[#eab308] border-b border-white/10 pb-1 mb-2 font-black tracking-wider flex items-center gap-1.5">
+                    <span>♔</span> Yellow Team Models
+                  </h3>
+                  <div className="space-y-1.5 opacity-85">
+                    <div className="truncate"><span className="text-white/40 font-semibold">King:</span> {pieceModels.get('e1')?.split('/').pop()}</div>
+                    <div className="truncate"><span className="text-white/40 font-semibold">Queen:</span> {pieceModels.get('d1')?.split('/').pop()}</div>
+                    <div className="truncate"><span className="text-white/40 font-semibold">Rook:</span> {pieceModels.get('a1')?.split('/').pop()}</div>
+                    <div className="truncate"><span className="text-white/40 font-semibold">Bishop:</span> {pieceModels.get('c1')?.split('/').pop()}</div>
+                    <div className="truncate"><span className="text-white/40 font-semibold">Knight:</span> {pieceModels.get('b1')?.split('/').pop()}</div>
                   </div>
                 </div>
                 <div>
-                  <h3 className="text-[#3b82f6] border-b border-[#222] pb-1 mb-2 font-black">♚ Blue Team Models</h3>
-                  <div className="space-y-1 opacity-85">
-                    <div className="truncate"><span className="text-white/60">King:</span> {pieceModels.get('e8')?.split('/').pop()}</div>
-                    <div className="truncate"><span className="text-white/60">Queen:</span> {pieceModels.get('d8')?.split('/').pop()}</div>
-                    <div className="truncate"><span className="text-white/60">Rook:</span> {pieceModels.get('a8')?.split('/').pop()}</div>
-                    <div className="truncate"><span className="text-white/60">Bishop:</span> {pieceModels.get('c8')?.split('/').pop()}</div>
-                    <div className="truncate"><span className="text-white/60">Knight:</span> {pieceModels.get('b8')?.split('/').pop()}</div>
+                  <h3 className="text-[#3b82f6] border-b border-white/10 pb-1 mb-2 font-black tracking-wider flex items-center gap-1.5">
+                    <span>♚</span> Blue Team Models
+                  </h3>
+                  <div className="space-y-1.5 opacity-85">
+                    <div className="truncate"><span className="text-white/40 font-semibold">King:</span> {pieceModels.get('e8')?.split('/').pop()}</div>
+                    <div className="truncate"><span className="text-white/40 font-semibold">Queen:</span> {pieceModels.get('d8')?.split('/').pop()}</div>
+                    <div className="truncate"><span className="text-white/40 font-semibold">Rook:</span> {pieceModels.get('a8')?.split('/').pop()}</div>
+                    <div className="truncate"><span className="text-white/40 font-semibold">Bishop:</span> {pieceModels.get('c8')?.split('/').pop()}</div>
+                    <div className="truncate"><span className="text-white/40 font-semibold">Knight:</span> {pieceModels.get('b8')?.split('/').pop()}</div>
                   </div>
                 </div>
               </div>
 
-              <div className="bg-[#111] border border-[#222]">
+              <div>
                 <AudioSettings 
                   lang={lang} setLang={setLang}
                   volume={volume} setVolume={setVolume}
@@ -303,16 +328,16 @@ export default function App() {
                 />
               </div>
 
-              <div className="flex gap-4 mt-2">
+              <div className="grid grid-cols-2 gap-4 mt-2">
                 <button 
                   onClick={() => setPieceModels(initializePieceModels())}
-                  className="flex-1 bg-[#1a1a1a] border border-[#333] text-white font-bold uppercase text-[10px] py-3 tracking-widest hover:bg-[#222] transition-colors"
+                  className="bg-[#111] border border-white/10 hover:border-white/20 text-white font-bold uppercase text-[10px] py-3.5 tracking-widest hover:bg-neutral-800 transition-all cursor-pointer font-mono"
                 >
                   🎲 Shuffle Models
                 </button>
                 <button 
                   onClick={() => setPhase("PLAYING")}
-                  className="flex-1 bg-[#eab308] text-black font-black uppercase text-[10px] py-3 tracking-widest hover:bg-[#facc15] transition-colors"
+                  className="bg-gradient-to-r from-amber-500 to-yellow-400 text-black font-black uppercase text-[10px] py-3.5 tracking-widest hover:brightness-110 transition-all cursor-pointer shadow-[0_0_20px_rgba(234,179,8,0.3)] font-mono"
                 >
                   ▶ Start Match
                 </button>
@@ -321,44 +346,57 @@ export default function App() {
           </div>
         )}
         
-        {/* Left Column (or center if stacked): Board */}
-        <div className="flex flex-col gap-4 justify-center items-center lg:items-start shrink-0">
+        {/* Left Column: Adaptive Chess Board Container */}
+        <div className="flex flex-col gap-4 justify-center items-center lg:items-stretch w-full max-w-[290px] xs:max-w-[340px] sm:max-w-[420px] md:max-w-[500px] lg:max-w-[450px] xl:max-w-[560px] 2xl:max-w-[680px] shrink-0 mx-auto lg:mx-0">
           <ChessBoard 
             game={game}
             pieceModels={pieceModels}
             lastMove={lastMove}
             activeThoughts={activeThoughts}
           />
-          <div className="bg-[#111] p-4 flex justify-between items-center w-full mt-2">
-            <div className="flex gap-4 items-center">
-              <div className="w-3 h-3 rounded-full bg-red-600 animate-pulse"></div>
-              <span className="text-xs uppercase tracking-widest font-bold">Live Narration: {lang.toUpperCase()}</span>
+
+          {/* Underboard Live Feed and System Logs */}
+          <div className="bg-[#0b0b0d] border border-white/5 p-4 flex justify-between items-center w-full mt-1 font-mono">
+            <div className="flex gap-3 items-center">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-red-600"></span>
+              </span>
+              <span className="text-[10px] uppercase tracking-wider font-bold text-white/80">LIVE FEED: {lang.toUpperCase()}</span>
             </div>
             {messages.length > 0 && messages[messages.length - 1].team === 'system' && (
-              <div className="text-xs opacity-60 italic max-w-xs truncate hidden sm:block">
+              <div className="text-[10px] text-amber-500 font-semibold italic max-w-[60%] truncate hidden sm:block">
                 "{messages[messages.length - 1].text}"
               </div>
             )}
           </div>
+
           {phase === "ENDED" && (
-            <div className="mt-2 w-full p-6 bg-[#0a0a0a] border border-[#222] text-center">
-              <h2 className="text-xl font-bold mb-2 uppercase tracking-widest">{game.isCheckmate() ? "Checkmate" : "Draw"}</h2>
+            <div className="mt-2 w-full p-6 bg-[#070709] border border-red-500/30 text-center relative shadow-[0_0_30px_rgba(239,68,68,0.15)] animate-bounce">
+              <h2 className="text-2xl font-display font-black mb-3 uppercase tracking-widest text-red-500">
+                {game.isCheckmate() ? "🏆 Elite Checkmate" : "🤝 DRAW / STALEMATE"}
+              </h2>
               <button 
                 onClick={() => window.location.reload()}
-                className="px-6 py-2 bg-[#eab308] text-black font-bold uppercase text-[10px] tracking-widest"
-                >
-                Restart Simulation
+                className="px-8 py-3 bg-red-600 hover:bg-red-700 text-white font-black uppercase text-[10px] tracking-widest transition-all cursor-pointer font-mono"
+              >
+                Restart Simulation Core
               </button>
             </div>
           )}
         </div>
 
-        {/* Right Column: Chat & Settings */}
-        <div className="flex-grow flex flex-col min-w-0 overflow-hidden">
-          <div className="text-[10px] uppercase tracking-widest opacity-40 mb-2 shrink-0">
-            Team Deliberation: {game.turn() === 'w' ? 'White' : 'Black'}
+        {/* Right Column: Chat Dialog Box & Settings Section */}
+        <div className="flex-grow flex flex-col min-w-0 w-full lg:w-auto h-[450px] lg:h-auto mt-6 lg:mt-0 font-mono">
+          <div className="text-[9px] uppercase tracking-widest text-[#eab308] mb-2 shrink-0 font-bold flex items-center justify-between">
+            <span>📡 ACTIVE TELEPATHY CHANNEL: {game.turn() === 'w' ? 'WHITE TEAM' : 'BLACK TEAM'}</span>
+            <span className="opacity-40">AUTO-LOGS</span>
           </div>
-          <div className="flex-grow flex flex-col min-h-0 bg-[#0a0a0a] border border-[#222]">
+          
+          <div className="flex-grow flex flex-col min-h-0 bg-[#070709] border border-white/5 relative shadow-inner">
+             {/* Cyber corners inside chat */}
+             <div className="absolute top-0 left-0 w-2 h-2 border-t border-l border-white/10"></div>
+             <div className="absolute top-0 right-0 w-2 h-2 border-t border-r border-white/10"></div>
              <ChatBox messages={messages} />
           </div>
           
@@ -374,9 +412,15 @@ export default function App() {
 
       </main>
 
-      <footer className="h-10 bg-[#eab308] text-black flex items-center px-6 justify-between shrink-0">
-        <div className="text-[10px] font-black uppercase tracking-tighter truncate">Current Phase: {phase}</div>
-        <div className="text-[10px] font-black uppercase tracking-tighter truncate md:hidden lg:block ml-4">Tournament: HuggingFace LLM Masters</div>
+      {/* Cyberpunk Footer bar */}
+      <footer className="h-10 bg-[#eab308] text-black flex items-center px-4 sm:px-6 justify-between shrink-0 font-mono shadow-[0_-4px_30px_rgba(0,0,0,0.4)]">
+        <div className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider truncate flex items-center gap-2">
+          <span className="inline-block w-2 h-2 bg-black animate-pulse rounded-full"></span>
+          <span>Core status: {phase}</span>
+        </div>
+        <div className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider truncate hidden md:block">
+          🏆 Simulation Arena: HuggingFace LLM Grandmasters Tournament
+        </div>
       </footer>
     </div>
   );
