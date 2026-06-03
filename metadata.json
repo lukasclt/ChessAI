@@ -1,0 +1,8 @@
+{
+  "name": "AI Chess Battle Simulator",
+  "description": "Simulate an epic chess match played completely by random HuggingFace AI models, featuring TTS narration and real-time GPU monitoring.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
